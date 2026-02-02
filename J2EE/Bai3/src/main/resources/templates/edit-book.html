@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+<head>
+    <title>Sửa sách</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-warning text-dark">
+                    <h4 class="mb-0 fw-bold">✏️ Sửa Thông Tin Sách</h4>
+                </div>
+                <div class="card-body">
+                    <form action="/books/edit" th:object="${book}" method="post">
+
+                        <input type="hidden" th:field="*{id}">
+
+                        <div class="mb-3">
+                            <label for="title" class="form-label">Tiêu đề sách</label>
+                            <input type="text" th:field="*{title}" class="form-control" id="title" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="author" class="form-label">Tác giả</label>
+                            <input type="text" th:field="*{author}" class="form-control" id="author" required>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+                            <a href="/books" class="btn btn-secondary">Hủy bỏ</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
