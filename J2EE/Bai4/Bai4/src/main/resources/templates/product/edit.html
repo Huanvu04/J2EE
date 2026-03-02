@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{_layout}">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit product</title>
+</head>
+<body>
+<div layout:fragment="content" class="container body-content">
+    <h2 class="mt-4 mb-4">Edit Product</h2>
+
+    <form th:action="@{/products/edit}" th:object="${product}" method="post" class="form" enctype="multipart/form-data">
+
+        <input type="hidden" th:field="*{id}" />
+
+        <input type="hidden" th:field="*{image}" />
+
+        <div class="form-group mb-3">
+            <label for="name">Name:</label>
+            <input class="form-control" type="text" th:field="*{name}" id="name" placeholder="Product Name">
+            <div class="alert alert-warning mt-1" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+        </div>
+
+        <div class="form-group mb-3">
+            <label for="price">Price:</label>
+            <input class="form-control" type="number" th:field="*{price}" id="price" placeholder="Price">
+            <div class="alert alert-warning mt-1" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></div>
+        </div>
+
+        <div class="form-group mb-3">
+            <label class="form-label fw-bold">Current Image:</label><br/>
+
+            <div th:if="${product.image != null and !product.image.isEmpty()}">
+                <img th:src="@{/images/} + ${product.image}" alt="Current Image" width="150" class="mb-2 img-thumbnail">
+            </div>
+            <div th:unless="${product.image != null and !product.image.isEmpty()}" class="text-muted mb-2">
+                <i>Chưa có hình ảnh</i>
+            </div>
+
+            <label for="image" class="mt-2">Upload New Image <span class="text-muted">(Leave blank to keep current)</span>:</label>
+            <input class="form-control" type="file" id="image" name="imageProduct" accept="image/png, image/jpeg">
+            <div class="alert alert-warning mt-1" th:if="${#fields.hasErrors('image')}" th:errors="*{image}"></div>
+        </div>
+
+        <div class="form-group mb-3">
+            <label for="category" class="form-label">Category:</label>
+            <select th:field="*{category.id}" class="form-control" id="category">
+                <option th:each="category : ${categories}" th:value="${category.id}" th:text="${category.name}"></option>
+            </select>
+            <div class="alert alert-warning mt-1" th:if="${#fields.hasErrors('category')}" th:errors="*{category}"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+        <a th:href="@{/products}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+</body>
+</html>
