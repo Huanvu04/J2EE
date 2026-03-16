@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{_layout :: layout(~{:: #my-content})}">
+<head>
+    <meta charset="UTF-8">
+    <title>Access Denied</title>
+</head>
+<body>
+
+<div id="my-content" class="container body-content mt-5 text-center">
+
+    <div class="alert alert-danger shadow" role="alert" style="max-width: 600px; margin: 0 auto;">
+        <h1 class="display-1 fw-bold">403</h1>
+        <h2 class="mb-4">Truy cập bị từ chối!</h2>
+        <p class="lead">Xin lỗi, tài khoản của bạn không có quyền thực hiện chức năng này.</p>
+        <hr>
+        <p class="mb-4">Vui lòng liên hệ Admin nếu bạn nghĩ đây là một sự nhầm lẫn.</p>
+
+        <a th:href="@{/products}" class="btn btn-primary">
+            &larr; Quay lại trang danh sách
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>
